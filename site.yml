@@ -78,6 +78,19 @@
           - bash-completion
         state: present
 
+    - name: Install Linux syscall headers, tracers, and ELF inspection tools
+      become: true
+      ansible.builtin.dnf:
+        name:
+          - glibc-devel
+          - kernel-headers
+          - strace
+          - ltrace
+          - gdb
+          - binutils
+          - elfutils
+        state: present
+
     - name: Ensure critical RHCSA daemons are enabled and running
       become: true
       ansible.builtin.systemd:
